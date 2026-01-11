@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OG Bullets | Elite Custom Firearm Armory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Teko:wght@300;400;600;700&family=Roboto:wght@300;400;700;900&display=swap');
+        
+        * {
+            cursor: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='24' cy='24' r='20' stroke='black' stroke-width='4' style='filter: drop-shadow(0 0 4px red)'/%3E%3Cpath d='M24 4V12' stroke='black' stroke-width='4' style='filter: drop-shadow(0 0 4px red)'/%3E%3Cpath d='M24 36V44' stroke='black' stroke-width='4' style='filter: drop-shadow(0 0 4px red)'/%3E%3Cpath d='M4 24H12' stroke='black' stroke-width='4' style='filter: drop-shadow(0 0 4px red)'/%3E%3Cpath d='M36 24H44' stroke='black' stroke-width='4' style='filter: drop-shadow(0 0 4px red)'/%3E%3Ccircle cx='24' cy='24' r='2' fill='red'/%3E%3C/svg%3E") 24 24, crosshair !important;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #000;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Teko', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .camo-bg {
+            background-color: #1a1c12;
+            background-image: url("https://www.transparenttextures.com/patterns/camouflage.png");
+            background-attachment: fixed;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        @keyframes spin-revolver {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-revolver {
+            animation: spin-revolver 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .gold-bg {
+            background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+        }
+
+        .tactical-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(10,12,5,0.9) 100%);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border: 4px solid #b38728;
+            box-shadow: 0 0 20px rgba(179, 135, 40, 0.5);
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: black;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease-out;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="loader">
+        <div class="relative">
+            <i class="fas fa-life-ring text-6xl text-[#b38728] animate-revolver" style="clip-path: circle(50% at 50% 50%);"></i>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <i class="fas fa-crosshairs text-black text-xl"></i>
+            </div>
+        </div>
+        <div class="mt-8 text-[#b38728] font-black tracking-[0.5em] text-xs uppercase animate-pulse">Loading Armory...</div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
